@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Analytics Platform</title>
+  <link rel="stylesheet" href="/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="container">
+    <h1>Analytics Platform</h1>
+    <p class="subtitle">Select a field + time range to visualize time-series data and metrics.</p>
+
+    <form id="controls" class="card">
+      <div class="row">
+        <label>
+          Field
+          <select id="fieldSelect">
+            <option value="field1">Field 1 (e.g. Temperature)</option>
+            <option value="field2">Field 2 (e.g. Humidity)</option>
+            <option value="field3">Field 3 (e.g. CO2)</option>
+          </select>
+        </label>
+
+        <label>
+          Chart Type
+          <select id="chartType">
+            <option value="line">Line Graph</option>
+            <option value="bar">Bar Chart</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="row">
+        <label>
+          Start date
+          <input type="date" id="startDate" />
+        </label>
+
+        <label>
+          End date
+          <input type="date" id="endDate" />
+        </label>
+      </div>
+
+      <div class="row actions">
+        <button type="submit">Show Data</button>
+        <button type="button" id="resetBtn" class="secondary">Reset</button>
+      </div>
+
+      <div id="message" class="message"></div>
+    </form>
+
+    <div class="grid">
+      <div class="card">
+        <h2>Time-Series Visualization</h2>
+        <div class="chart-container">
+          <canvas id="chartCanvas"></canvas>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Statistical Metrics</h2>
+        <div class="metrics">
+          <div class="metric"><span>Average</span><strong id="mAvg">-</strong></div>
+          <div class="metric"><span>Minimum</span><strong id="mMin">-</strong></div>
+          <div class="metric"><span>Maximum</span><strong id="mMax">-</strong></div>
+          <div class="metric"><span>Std. Deviation</span><strong id="mStd">-</strong></div>
+          <div class="metric"><span>Data Points</span><strong id="mCount">-</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
